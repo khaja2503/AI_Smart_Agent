@@ -1,4 +1,3 @@
-
 import os
 import numexpr
 from dotenv import load_dotenv
@@ -7,7 +6,6 @@ from langchain_groq import ChatGroq
 from langchain.agents import create_agent
 from langchain.tools import tool
 
-# STEP 1: Load API Key
 load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
@@ -17,8 +15,6 @@ if not api_key:
 
 print("Groq API Key loaded successfully!")
 
-# STEP 2: Connect Groq LLM
-# Use the same model name that worked in your previous agent.py
 llm = ChatGroq(
      model="openai/gpt-oss-20b",
     temperature=0
@@ -26,8 +22,6 @@ llm = ChatGroq(
 
 print("Groq LLM connected successfully!")
 
-
-# STEP 3: DuckDuckGo Search Tool
 @tool
 def web_search(query: str) -> str:
     """Search the web using DuckDuckGo and return relevant results."""
@@ -51,9 +45,7 @@ def web_search(query: str) -> str:
 
     except Exception as e:
         return f"Search error: {str(e)}"
-
-
-# STEP 4: Calculator Tool
+    
 @tool
 def calculator(expression: str) -> str:
     """Calculate mathematical expressions."""
@@ -64,10 +56,8 @@ def calculator(expression: str) -> str:
         return f"Calculation error: {str(e)}"
 
 
-# STEP 5: Add Tools to Agent
 tools = [web_search, calculator]
 
-# STEP 6: Create AI Agent
 agent = create_agent(
     model=llm,
     tools=tools,
@@ -81,8 +71,6 @@ agent = create_agent(
 
 print("AI Agent created successfully!")
 
-
-# STEP 7: Test AI Agent
 if __name__ == "__main__":
 
     questions = [
